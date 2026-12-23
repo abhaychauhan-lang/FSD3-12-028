@@ -1,25 +1,19 @@
-import { useState } from 'react';
+import React from 'react'
 
 const MyButton = () => {
-    const [count, setCount] = useState(0);
+  const handleClick = ()=>{
+    alert("button clicked")
+    click++;
+    console.log("button clicked",click);
+  }
 
-    function handleIncrement() {
-        setCount(count + 1);
-    }
+  return (
+    <div>
+      <p>Click on the button</p>
+      <h2>button clicked :{click}</h2>
+      <button onClick={handleClick}>click me</button>
+    </div>
+  )
+}
 
-    function handleDecrement() {
-        setCount(count - 1);
-    }
-
-    return (
-        <div>
-            <p>Click on the button</p>
-            <h2>Button Clicked: {count}</h2>
-
-            <button onClick={handleIncrement}>Increase</button>
-            <button onClick={handleDecrement}>Decrease</button>
-        </div>
-    );
-};
-
-export default MyButton;
+export default MyButton
